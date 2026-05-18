@@ -1,1 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CLVA Beauty — Premium Skincare & Cosmetics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --cream: #f9f5ef;
+    --warm-white: #fdfaf6;
+    --blush: #e8bfad;
+    --rose: #c9715a;
+    --deep: #1a1108;
+    --muted: #7a6a5a;
+    --gold: #c4a35a;
+    --card-bg: #fff9f4;
+    --border: #e8ddd3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--deep);
+    color: var(--blush);
+    text-align: center;
+    padding: 9px 20px;
+    font-size: 11.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 72px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .nav-links a { color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--rose); }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: .12em;
+    color: var(--deep);
+    text-decoration: none;
+    line-height: 1;
+  }
+  .logo span { color: var(--rose); }
+
+  .nav-icons {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .nav-icons button, .nav-icons a {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--deep);
+    font-size: 18px;
+    text-decoration: none;
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-icons button:hover, .nav-icons a:hover { color: var(--rose); }
+  .cart-badge {
+    position: absolute;
+    top: -6px; right: -8px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 9px;
+    border-radius: 50%;
+    width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    background: var(--deep);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 420px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-text {
+    padding: 70px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+  }
+  .hero-title em { color: var(--blush); font-style: italic; }
+  .hero-sub {
+    color: #bbb;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 340px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--rose);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    font-size: 11.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    width: fit-content;
+    transition: background .2s, transform .2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: #b5614d; transform: translateY(-1px); }
+
+  .hero-image-wrap {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: .7;
+    mix-blend-mode: luminosity;
+  }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, var(--deep) 0%, transparent 60%);
+    z-index: 1;
+  }
+  /* Decorative blob */
+  .hero-blob {
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(200,113,90,.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* ── CATEGORY PILLS ── */
+  .category-bar {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .category-bar::-webkit-scrollbar { display: none; }
+  .cat-pill {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    border-radius: 0;
+  }
+  .cat-pill:hover, .cat-pill.active {
+    background: var(--deep);
+    border-color: var(--deep);
+    color: var(--cream);
+  }
+
+  /* ── SHOP LAYOUT ── */
+  .shop-wrap {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 40px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    padding-right: 30px;
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 120px;
+  }
+  .sidebar-section { margin-bottom: 32px; }
+  .sidebar-title {
+    font-size: 10.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .sidebar-list { list-style: none; }
+  .sidebar-list li {
+    padding: 6px 0;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: color .15s, border-color .15s;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sidebar-list li:hover { color: var(--rose); }
+  .sidebar-list li.active { color: var(--deep); font-weight: 500; }
+  .sidebar-list li span { font-size: 11px; color: #bbb; }
+
+  .price-range {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .price-range input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    outline: none;
+  }
+  .price-range input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--rose);
+    cursor: pointer;
+  }
+  .price-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Product Grid */
+  .shop-main { padding-left: 36px; }
+
+  .shop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .shop-header-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -.01em;
+  }
+  .shop-header-left span {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    margin-left: 10px;
+  }
+  .sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .sort-bar select {
+    border: 1px solid var(--border);
+    background: transparent;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep);
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Product Cards */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+    overflow: hidden;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(26,17,8,.1);
+  }
+  .product-card:hover .card-actions { opacity: 1; transform: translateY(0); }
+
+  .card-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 9.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    z-index: 2;
+    font-weight: 500;
+  }
+  .card-badge.new { background: var(--deep); }
+  .card-badge.sale { background: var(--rose); }
+
+  .card-wishlist {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(255,255,255,.85);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    font-size: 14px;
+    color: var(--muted);
+    transition: background .2s, color .2s;
+    backdrop-filter: blur(4px);
+  }
+  .card-wishlist:hover { background: var(--rose); color: #fff; }
+
+  .card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    object-fit: cover;
+    background: #f0ebe4;
+    display: block;
+  }
+  .card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    background: linear-gradient(135deg, #f0e8e0 0%, #e8ddd3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: var(--blush);
+    position: relative;
+    overflow: hidden;
+  }
+  .card-image-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.3) 0%, transparent 60%);
+  }
+
+  .card-actions {
+    position: absolute;
+    bottom: 90px;
+    left: 0; right: 0;
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .25s, transform .25s;
+    z-index: 3;
+  }
+  .btn-cart {
+    flex: 1;
+    background: var(--deep);
+    color: var(--cream);
+    border: none;
+    padding: 10px;
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-cart:hover { background: var(--rose); }
+  .btn-quick {
+    background: rgba(255,255,255,.9);
+    color: var(--deep);
+    border: none;
+    padding: 10px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s;
+    backdrop-filter: blur(4px);
+  }
+  .btn-quick:hover { background: var(--blush); }
+
+  .card-info { padding: 14px 14px 16px; }
+  .card-brand {
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+  .card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--deep);
+  }
+  .card-price .old {
+    font-size: 12px;
+    color: #bbb;
+    text-decoration: line-through;
+    font-weight: 300;
+  }
+  .card-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .page-btn {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .page-btn:hover, .page-btn.active {
+    background: var(--deep);
+    color: var(--cream);
+    border-color: var(--deep);
+  }
+
+  /* Featured strip */
+  .feature-strip {
+    background: var(--deep);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #2a2010;
+  }
+  .feature-item {
+    padding: 28px 32px;
+    border-right: 1px solid #2a2010;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--cream);
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-icon { font-size: 22px; color: var(--gold); flex-shrink: 0; }
+  .feature-label { font-size: 12.5px; line-height: 1.5; }
+  .feature-label strong { display: block; font-size: 13px; margin-bottom: 2px; letter-spacing: .05em; }
+  .feature-label span { color: #888; font-size: 12px; font-weight: 300; }
+
+  /* Footer */
+  footer {
+    background: #120e07;
+    color: #888;
+    padding: 60px 60px 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand .logo { color: var(--cream); font-size: 32px; display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 13px; line-height: 1.8; color: #666; max-width: 280px; }
+  .footer-col h4 {
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; font-size: 13px; }
+  .footer-col ul a { color: #666; text-decoration: none; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--cream); }
+  .footer-bottom {
+    border-top: 1px solid #1e1a12;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #444;
+  }
+
+  /* Sale banner */
+  .sale-ribbon {
+    background: linear-gradient(90deg, var(--rose), #d4866f, var(--rose));
+    background-size: 200%;
+    animation: ribbon 4s linear infinite;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  @keyframes ribbon { from { background-position: 0% } to { background-position: 200% } }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: var(--deep);
+    color: var(--cream);
+    padding: 14px 24px;
+    font-size: 13px;
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all .3s ease;
+    pointer-events: none;
+    letter-spacing: .04em;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 900px) {
+    .shop-wrap { grid-template-columns: 1fr; padding: 20px; }
+    .sidebar { display: none; }
+    .shop-main { padding-left: 0; }
+    .hero-banner { grid-template-columns: 1fr; }
+    .hero-image-wrap { display: none; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .feature-strip { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">Free Delivery on Orders Over ₦25,000 — Nigeria & West Africa Wide</div>
+
+<nav>
+  <ul class="nav-links">
+    <li><a href="#">Brands</a></li>
+    <li><a href="#">Face</a></li>
+    <li><a href="#">Body</a></li>
+    <li><a href="#">Hair</a></li>
+    <li><a href="#">Makeup</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+
+  <a href="#" class="logo">CLVA<span>.</span></a>
+
+  <div class="nav-icons">
+    <button title="Search">🔍</button>
+    <button title="Wishlist">♡</button>
+    <button title="Account">👤</button>
+    <button title="Cart" style="position:relative">
+      🛍
+      <span class="cart-badge">3</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<div class="hero-banner">
+  <div class="hero-text">
+    <p class="hero-eyebrow">New Arrivals — 2026 Collection</p>
+    <h1 class="hero-title">Glow that<br><em>speaks</em><br>for itself.</h1>
+    <p class="hero-sub">Premium skincare, makeup & self-care essentials curated for every skin tone, every story.</p>
+    <a href="#shop" class="btn-primary">Shop Collection →</a>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="hero-image-overlay"></div>
+    <!-- Decorative gradient stand-in -->
+    <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a0f 0%,#5c3320 40%,#c9715a 100%);"></div>
+  </div>
+  <div class="hero-blob"></div>
+</div>
+
+<!-- Sale ribbon -->
+<div class="sale-ribbon">✦ Up to 40% Off Selected Items · Use code CLVA20 for an extra 20% off ✦</div>
+
+<!-- Category pills -->
+<div class="category-bar">
+  <button class="cat-pill active">All Products</button>
+  <button class="cat-pill">Skincare</button>
+  <button class="cat-pill">Makeup</button>
+  <button class="cat-pill">Bath & Body</button>
+  <button class="cat-pill">Hair Care</button>
+  <button class="cat-pill">Serums</button>
+  <button class="cat-pill">Sunscreens</button>
+  <button class="cat-pill">Oils</button>
+  <button class="cat-pill">Supplements</button>
+  <button class="cat-pill">Fragrances</button>
+  <button class="cat-pill">Korean Beauty</button>
+  <button class="cat-pill">On Sale</button>
+</div>
+
+<!-- Main shop -->
+<div class="shop-wrap" id="shop">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <p class="sidebar-title">Categories</p>
+      <ul class="sidebar-list">
+        <li class="active">All Products <span>389</span></li>
+        <li>Face <span>96</span></li>
+        <li>Cleansers & Toners <span>42</span></li>
+        <li>Moisturizers <span>38</span></li>
+        <li>Serums <span>24</span></li>
+        <li>Oils & Serum <span>18</span></li>
+        <li>Sunscreens <span>14</span></li>
+        <li>Face Masks <span>21</span></li>
+        <li>Bath & Body <span>55</span></li>
+        <li>Hair Care <span>40</span></li>
+        <li>Makeup <span>70</span></li>
+        <li>Fragrances <span>22</span></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-title">Skin Concern</p>
+      <ul class="sidebar-list">
+        <li>Acne & Blemishes</li>
+        <li>Dark Spots</li>
+        <li>Hyperpigmentation</li>
+        <li>Oily Skin</li>
+        <li>Sensitive Skin</li>
+        <li>Combination Skin</li>
+        <li>Normal Skin</li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-title">Price Range</p>
+      <div class="price-range">
+        <input type="range" min="0" max="100000" value="60000" id="priceRange" oninput="document.getElementById('priceVal').textContent='₦'+Number(this.value).toLocaleString()"/>
+        <div class="price-labels">
+          <span>₦0</span>
+          <span id="priceVal">₦60,000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <p class="sidebar-title">Top Brands</p>
+      <ul class="sidebar-list">
+        <li>CeraVe <span>32</span></li>
+        <li>Neutrogena <span>18</span></li>
+        <li>The Ordinary <span>24</span></li>
+        <li>Nivea <span>15</span></li>
+        <li>Beauty by AD <span>8</span></li>
+        <li>Blossom Makeup <span>12</span></li>
+        <li>Korean Brands <span>44</span></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Products -->
+  <main class="shop-main">
+    <div class="shop-header">
+      <div class="shop-header-left">
+        Shop All <span>Showing 1–16 of 389 results</span>
+      </div>
+      <div class="sort-bar">
+        <span>Sort by</span>
+        <select>
+          <option>Newest First</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Best Selling</option>
+          <option>On Sale</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="pagination">
+      <button class="page-btn active">1</button>
+      <button class="page-btn">2</button>
+      <button class="page-btn">3</button>
+      <button class="page-btn">4</button>
+      <button class="page-btn">→</button>
+    </div>
+  </main>
+</div>
+
+<!-- Feature strip -->
+<div class="feature-strip">
+  <div class="feature-item">
+    <span class="feature-icon">🚚</span>
+    <div class="feature-label"><strong>Free Delivery</strong><span>On orders over ₦25,000</span></div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">✦</span>
+    <div class="feature-label"><strong>100% Authentic</strong><span>Certified genuine products</span></div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">↩</span>
+    <div class="feature-label"><strong>Easy Returns</strong><span>30-day hassle-free returns</span></div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">💬</span>
+    <div class="feature-label"><strong>Skin Consultation</strong><span>Free expert advice</span></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">CLVA<span style="color:var(--rose)">.</span></a>
+      <p>Premium beauty for every woman. Delivering authentic skincare, makeup, and self-care essentials across Nigeria and West Africa.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Face Care</a></li>
+        <li><a href="#">Body Care</a></li>
+        <li><a href="#">Makeup</a></li>
+        <li><a href="#">Hair Care</a></li>
+        <li><a href="#">On Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Skin Consultation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 CLVA Beauty. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">Added to cart ✓</div>
+
+<script>
+  const products = [
+    { brand: "CeraVe", name: "Hydrating Facial Cleanser", price: "₦7,850", old: null, badge: null, stars: 5, emoji: "🧴" },
+    { brand: "The Ordinary", name: "Hyaluronic Acid 2% + B5 Serum", price: "₦9,800", old: "₦13,500", badge: "sale", stars: 5, emoji: "💧" },
+    { brand: "Neutrogena", name: "Rapid Tone Repair Dark Spot Corrector", price: "₦13,500", old: null, badge: "new", stars: 4, emoji: "✨" },
+    { brand: "Nivea", name: "Body Lotion Extra White Firming", price: "₦7,850", old: null, badge: null, stars: 4, emoji: "🤍" },
+    { brand: "Korean Beauty", name: "Snail Mucin 96% Power Essence", price: "₦23,850", old: null, badge: "new", stars: 5, emoji: "🌿" },
+    { brand: "Blossom", name: "Full Coverage Foundation SPF 30", price: "₦9,800", old: "₦15,000", badge: "sale", stars: 4, emoji: "💄" },
+    { brand: "CeraVe", name: "PM Facial Moisturizing Lotion", price: "₦9,800", old: null, badge: null, stars: 5, emoji: "🌙" },
+    { brand: "The Ordinary", name: "Niacinamide 10% + Zinc 1% Serum", price: "₦9,800", old: null, badge: null, stars: 5, emoji: "🔬" },
+    { brand: "Beauty by AD", name: "Vitamin C Brightening Serum", price: "₦24,600", old: null, badge: "new", stars: 4, emoji: "🍊" },
+    { brand: "Neutrogena", name: "Ultra Sheer Dry-Touch Sunscreen SPF 55", price: "₦9,800", old: null, badge: null, stars: 5, emoji: "☀️" },
+    { brand: "Korean Beauty", name: "Green Tea Seed Hyaluronic Moisturizer", price: "₦18,500", old: "₦22,000", badge: "sale", stars: 5, emoji: "🍵" },
+    { brand: "Nivea", name: "Micellar Rose Water Cleanser", price: "₦7,850", old: null, badge: null, stars: 4, emoji: "🌸" },
+    { brand: "Blossom", name: "24hr Matte Liquid Lipstick", price: "₦6,500", old: null, badge: null, stars: 4, emoji: "👄" },
+    { brand: "CeraVe", name: "Acne Foaming Cream Cleanser", price: "₦11,200", old: "₦14,000", badge: "sale", stars: 5, emoji: "🫧" },
+    { brand: "The Ordinary", name: "AHA 30% + BHA 2% Peeling Solution", price: "₦9,800", old: null, badge: null, stars: 4, emoji: "⚗️" },
+    { brand: "Korean Beauty", name: "Rice Ceramide Moisturizing Toner", price: "₦16,400", old: null, badge: "new", stars: 5, emoji: "🌾" },
+  ];
+
+  const grid = document.getElementById('productGrid');
+
+  function stars(n) {
+    return Array.from({length:5}, (_,i) => i < n ? '★' : '☆').join('');
+  }
+
+  products.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      ${p.badge ? `<div class="card-badge ${p.badge}">${p.badge === 'new' ? 'New' : 'Sale'}</div>` : ''}
+      <button class="card-wishlist" onclick="wishlist(this)">♡</button>
+      <div class="card-image-placeholder">
+        <span style="font-size:52px;z-index:1;position:relative">${p.emoji}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-cart" onclick="addCart(event)">Add to Cart</button>
+        <button class="btn-quick" title="Quick view">⊕</button>
+      </div>
+      <div class="card-info">
+        <div class="card-brand">${p.brand}</div>
+        <div class="card-stars">${stars(p.stars)}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-price">
+          ${p.price}
+          ${p.old ? `<span class="old">${p.old}</span>` : ''}
+        </div>
+      </div>
+    `;
+    // stagger entrance
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity .4s ease ${i * 0.05}s, transform .4s ease ${i * 0.05}s, box-shadow .25s, box-shadow .25s`;
+    grid.appendChild(card);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+    }));
+  });
+
+  function addCart(e) {
+    e.stopPropagation();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    const badge = document.querySelector('.cart-badge');
+    badge.textContent = parseInt(badge.textContent) + 1;
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function wishlist(btn) {
+    btn.style.background = btn.textContent === '♡' ? 'var(--rose)' : 'rgba(255,255,255,.85)';
+    btn.style.color = btn.textContent === '♡' ? '#fff' : 'var(--muted)';
+    btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+  }
+
+  // Category pill toggle
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
+
+  // Sidebar toggle
+  document.querySelectorAll('.sidebar-list li').forEach(li => {
+    li.addEventListener('click', () => {
+      li.closest('ul').querySelectorAll('li').forEach(l => l.classList.remove('active'));
+      li.classList.add('active');
+    });
+  });
+
+  // Pagination
+  document.querySelectorAll('.page-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (btn.textContent === '→') return;
+      document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
